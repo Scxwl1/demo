@@ -1,0 +1,39 @@
+@startuml
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <b><color:blue>x</color></b>
+!define foreign_key(x) <color:green>x</color>
+
+entity "partners" {
+  primary_key(partner_id) : SERIAL
+  --
+  name : VARCHAR(255) NOT NULL
+  contact_person : VARCHAR(255)
+  email : VARCHAR(100)
+  phone : VARCHAR(50)
+  address : TEXT
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "products" {
+  primary_key(product_id) : SERIAL
+  --
+  name : VARCHAR(255) NOT NULL
+  description : TEXT
+  current_price : NUMERIC(10,2) NOT NULL
+}
+
+entity "sales" {
+  primary_key(sale_id) : SERIAL
+  --
+  foreign_key(partner_id) : INT NOT NULL
+  foreign_key(product_id) : INT NOT NULL
+  sale_date : DATE NOT NULL
+  quantity : INT NOT NULL
+  unit_price : NUMERIC(10,2) NOT NULL
+  total_amount : NUMERIC(12,2) <<generated>>
+}
+
+partners ||--o{ sales : "реализует"
+products ||--o{ sales : "включает"
+@enduml
